@@ -1,0 +1,57 @@
+
+SQL QUERIES
+
+
+--Query 1: Retrieve all restaurants with a customer rating above 4.5
+-- Purpose: Identify the highest-rated restaurants based on customer reviews.
+SELECT restaurant_name, restaurant_type, rating
+FROM cleaned_dataset
+WHERE rating > 4.5;
+
+
+-- Query 2: Calculate the total number of restaurants in each restaurant category
+-- Purpose: Analyze the distribution of restaurants across different restaurant types.
+SELECT restaurant_type,
+       COUNT(*) AS total_restaurants
+FROM cleaned_dataset
+GROUP BY restaurant_type;
+
+
+-- Query 3: Calculate the average cost for two people by restaurant type
+-- Purpose: Compare the average dining cost across different restaurant categories.
+SELECT restaurant_type,
+       AVG(cost_for_two) AS average_cost
+FROM cleaned_dataset
+GROUP BY restaurant_type
+ORDER BY average_cost DESC;
+
+
+-- Query 4: Identify areas with a high concentration of restaurants
+-- Purpose: Display only those areas that have more than 20 listed restaurants.
+SELECT area,
+       COUNT(*) AS total_restaurants
+FROM cleaned_dataset
+GROUP BY area
+HAVING COUNT(*) > 20;
+
+
+-- Query 5: Retrieve restaurants whose names begin with the letter 'A'
+-- Purpose: Demonstrate the use of pattern matching with the LIKE operator.
+SELECT restaurant_name,
+       restaurant_type,
+       rating
+FROM cleaned_dataset
+WHERE restaurant_name LIKE 'A%';
+
+
+-- Query 6: Analyze the average customer rating and average dining cost for each area.
+-- Purpose: Identify areas that offer highly rated restaurants while comparing their average dining cost.
+
+SELECT area,
+       COUNT(*) AS total_restaurants,
+       ROUND(AVG(rating), 2) AS average_rating,
+       ROUND(AVG(cost_for_two), 2) AS average_cost_for_two
+FROM cleaned_dataset
+GROUP BY area
+HAVING COUNT(*) >= 5
+ORDER BY average_rating DESC;
